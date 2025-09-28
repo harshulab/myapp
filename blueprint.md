@@ -17,11 +17,8 @@ The application is built using Flutter and adheres to modern design principles a
 ### **Theme & Styling**
 
 *   **Design System**: The UI is built on **Material Design 3**, ensuring a modern and consistent look and feel.
-*   **Color Scheme**: A harmonious color palette is generated using `ColorScheme.fromSeed` with `Colors.deepPurple` as the primary seed color. Both **light and dark themes** are fully supported.
-*   **Typography**: Custom fonts are implemented via the `google_fonts` package:
-    *   **Oswald** for large display text (e.g., screen titles).
-    *   **Roboto** for standard titles and buttons.
-    *   **Open Sans** for body text.
+*   **Color Scheme**: A harmonious color palette is generated using `ColorScheme.fromSeed` with a **classic blue** color as the primary seed color. Both **light and dark themes** are fully supported.
+*   **Typography**: The **Noto Sans** font family is used throughout the application, loaded via the `google_fonts` package. Specific text styles are defined in the `appTextTheme`.
 *   **Component Styling**: Key widgets like `AppBar`, `ElevatedButton`, and `Card` are centrally styled within the `ThemeData` to ensure UI consistency.
 
 ### **Core Features**
@@ -36,15 +33,20 @@ The application is built using Flutter and adheres to modern design principles a
 
 #### **2. Main Application (Shell Route)**
 
-*   **Shell Screen**: A `ShellScreen` wraps the main app content and includes a `BottomNavigationBar` for persistent, top-level navigation between the "Home" and "Transactions" sections.
+*   **Scaffold With Nav Bar**: A `ScaffoldWithNavBar` widget wraps the main app content and includes a `BottomNavigationBar` for persistent, top-level navigation between the "Home" and "Profile" sections.
 
-#### **3. Home Screen (`/home`)**
+#### **3. Home Screen (`/`)**
 
-*   **Profile Summary**: Displays the user's basic information (placeholder name, phone, and Aadhaar number) in a clean, organized `Card`.
-*   **Balance Display**: A prominent, styled card highlights the user's available welfare fund balance, making it immediately visible.
-*   **Quick Actions**: A "Scan & Pay" `ElevatedButton` is provided for future implementation of QR code-based payments.
+*   **Balance Card**: A prominent card displays the total balance from all welfare schemes.
+*   **Scan & Pay Button**: A large "Scan & Pay" button is available for initiating payments.
+*   **Recent Transactions**: A list of recent transactions is displayed, with a "View All" button to navigate to the full transaction history.
 
-#### **4. Transactions Screen (`/transactions`)**
+#### **4. Profile Screen (`/profile`)**
+
+*   **User Information**: Displays the user's name and phone number in a profile card with a placeholder avatar.
+*   **Aadhaar Card**: A section to display the user's masked Aadhaar card number, with an option to view more details.
+
+#### **5. Transactions Screen (`/transactions`)**
 
 *   **History**: Shows a detailed history of all transactions.
 *   **Grouping**: Transactions are logically grouped by date (e.g., "Today", "Yesterday", or the specific date) for easy scanning.
@@ -64,34 +66,9 @@ The project leverages the following key packages:
 *   `pinput`: For the OTP input UI.
 *   `intl`: For date and number formatting.
 
-## 3. Development Plan (Completed)
+## 3. Current Plan (Completed)
 
-This section outlines the steps that were taken to build the initial version of the application.
+This section outlines the steps that were taken to implement the latest requested changes.
 
-1.  **Project Initialization**:
-    *   A new Flutter project named "myapp" was created.
-    *   The `pubspec.yaml` file was updated to include all necessary dependencies.
+1.  **Remove Payments Tab**: The "Payments" tab was removed from the bottom navigation bar, and the corresponding screen was deleted.
 
-2.  **Core Architecture Setup**:
-    *   Implemented `ThemeProvider` using `ChangeNotifier` to manage light/dark modes.
-    *   Defined the application's light and dark `ThemeData` in `lib/main.dart`, including color schemes, text themes, and component styles.
-
-3.  **Routing Implementation**:
-    *   Configured `go_router` in `lib/routing/app_router.dart`.
-    *   Defined routes for `/login`, `/home`, and `/transactions`.
-    *   Created a `ShellRoute` to manage the bottom navigation bar for the main app screens.
-
-4.  **Screen Development**:
-    *   Built the `LoginScreen` with phone number and OTP input fields.
-    *   Built the `HomeScreen` to display the user profile and balance.
-    *   Built the `TransactionsScreen` with sample data to display a grouped list of transactions.
-    *   Implemented the `ShellScreen` to host the main navigation structure.
-
-5.  **Data Modeling**:
-    *   Created the `Transaction` model in `lib/models/transaction.dart` with enums for `TransactionType` and `TransactionStatus`.
-
-6.  **Code Quality and Refinement**:
-    *   Ran `flutter analyze` to identify issues.
-    *   Corrected all syntax errors, formatting issues, unused imports, and deprecated API calls.
-    *   Ensured the project is clean and free of analysis errors.
-    *   This blueprint file was created to document the final state of the initial development.

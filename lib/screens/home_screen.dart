@@ -1,122 +1,72 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
+import 'package:myapp/models/scheme.dart';
+import 'package:myapp/models/transaction.dart';
+import 'package:myapp/theme/colors.dart';
+import 'package:myapp/widgets/balance_card.dart';
+import 'package:myapp/widgets/transaction_list.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final List<Scheme> schemes = [
+      Scheme(name: 'Janani Suraksha Yojana', balance: 12500.00, color: classicBluePrimary),
+      Scheme(name: 'PM Matru Vandana Yojana', balance: 8000.00, color: classicBlueMediumDark),
+    ];
+
+    final List<Transaction> transactions = [
+      Transaction(
+          title: 'Weekly Dispersal',
+          date: DateTime.now().subtract(const Duration(days: 1)),
+          amount: 500.00,
+          isCredit: true,
+          recipient: 'Self',
+          status: TransactionStatus.completed,
+          type: TransactionType.received),
+      Transaction(
+          title: 'Medicine Purchase',
+          date: DateTime.now().subtract(const Duration(days: 2)),
+          amount: 80.00,
+          isCredit: false,
+          recipient: 'Pharmacy',
+          status: TransactionStatus.completed,
+          type: TransactionType.sent),
+      Transaction(
+          title: 'Hospital Visit',
+          date: DateTime.now().subtract(const Duration(days: 4)),
+          amount: 250.00,
+          isCredit: false,
+          recipient: 'Hospital',
+          status: TransactionStatus.completed,
+          type: TransactionType.sent),
+    ];
+
+    final double totalBalance = schemes.fold(0, (sum, item) => sum + item.balance);
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('My Welfare'),
-        centerTitle: true,
-        elevation: 0,
-        backgroundColor: Colors.transparent,
-        foregroundColor: theme.colorScheme.onSurface,
+        title: const Text('Welfare Dashboard'),
       ),
       body: ListView(
         padding: const EdgeInsets.all(16.0),
         children: [
-          _buildProfileCard(context),
+          BalanceCard(totalBalance: totalBalance, schemes: schemes),
           const SizedBox(height: 24),
-          _buildBalanceCard(context),
-          const SizedBox(height: 24),
-          _buildActions(context),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildProfileCard(BuildContext context) {
-    final theme = Theme.of(context);
-    return Card(
-      elevation: 8,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-      child: Padding(
-        padding: const EdgeInsets.all(24.0),
-        child: Row(
-          children: [
-            const CircleAvatar(
-              radius: 35,
-              // Placeholder for a user image
-              backgroundImage: NetworkImage('https://picsum.photos/seed/user/200'),
+          ElevatedButton.icon(
+            onPressed: () {
+              // TODO: Implement Scan & Pay functionality
+            },
+            icon: const Icon(Icons.qr_code_scanner),
+            label: const Text('Scan & Pay'),
+            style: ElevatedButton.styleFrom(
+              padding: const EdgeInsets.symmetric(vertical: 16.0),
+              textStyle: Theme.of(context).textTheme.titleLarge,
             ),
-            const SizedBox(width: 20),
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'Aadit Sharma', // Placeholder Name
-                  style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  '+91 98765 43210', // Placeholder Phone
-                  style: theme.textTheme.bodyMedium,
-                ),
-                Text(
-                  'Aadhaar: **** **** 1234', // Placeholder Aadhaar
-                  style: theme.textTheme.bodyMedium,
-                ),
-              ],
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildBalanceCard(BuildContext context) {
-    final theme = Theme.of(context);
-    return Card(
-      elevation: 8,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-      color: theme.colorScheme.primary,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 32),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              'AVAILABLE BALANCE',
-              style: GoogleFonts.roboto(
-                color: Colors.white70,
-                fontSize: 14,
-                letterSpacing: 1.5,
-              ),
-            ),
-            const SizedBox(height: 8),
-            Text(
-              '₹ 5,250.75', // Placeholder Balance
-              style: GoogleFonts.oswald(
-                color: Colors.white,
-                fontSize: 48,
-                fontWeight: FontWeight.bold,
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildActions(BuildContext context) {
-    return Center(
-      child: ElevatedButton.icon(
-        onPressed: () {
-          // TODO: Implement QR Code Scanner
-        },
-        icon: const Icon(Icons.qr_code_scanner, size: 28),
-        label: const Text('Scan & Pay'),
-        style: ElevatedButton.styleFrom(
-          padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 20),
-          textStyle: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(12),
           ),
-        ),
+          const SizedBox(height: 24),
+          TransactionList(transactions: transactions),
+        ],
       ),
     );
   }
